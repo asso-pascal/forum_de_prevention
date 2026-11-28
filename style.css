@@ -438,13 +438,4 @@ footer {
         height: 64px;
         max-width: 130px;
     }
-
-    /* Chaise plus grande sur téléphone */
-    body::before {
-        right: -6vw;
-        bottom: 2vh;
-        width: 85vw;
-        height: 55vh;
-        opacity: 0.2;
-    }
 }
