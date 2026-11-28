@@ -17,7 +17,7 @@ h2{
 }
 ul{
     color:rgb(0, 0, 0);
-    font-family: "Futura";
+    font-family: "Futura", sans-serif;
     font-size: 1.5em;
 }
 
@@ -43,7 +43,6 @@ h1 {
     color:rgb(96, 24, 0);
   font-family: "Stack Sans Headline", sans-serif;
   font-optical-sizing: auto;
-  font-weight: <weight>;
   font-style: normal;
     font-size: 1.2em;
 }
@@ -54,7 +53,7 @@ a {
     text-decoration: underline;
     color:  #9b503d;
     font-family: "Arial";
-    font-weight: "Black";
+    font-weight: 900;
 }
 
 .dd{
@@ -94,7 +93,11 @@ a {
     h1 {
         white-space: normal;    /* IMPORTANT : On autorise le texte à passer à la ligne si besoin */
         text-align: center;     /* On centre le texte */
-        font-size: 4em;       /* On réduit un peu la taille de la police pour le mobile */
+        font-size: 2.5em;     /* On réduit la taille de la police pour le mobile */
+    }
+
+    body {
+        padding-top: 200px;     /* Le header est plus haut sur mobile (titre sur 2 lignes) */
     }
 
     #logo {
@@ -120,11 +123,6 @@ footer {
 }
 
 
-.sophro{
-    display: flex;
-    justify-content: center;
-
-}
 
 header {
   width: 100%;
@@ -132,18 +130,16 @@ header {
   top: 0;
   left: 0;
   z-index: 10000;
-  background-color: linear-gradient(
-    to bottom,
-    rgb(0, 0, 0)
-  );
+  background-color: beige;
   transition: 0.4s;
 }
 
 header.scrolled{  
-  background-color: rgba(245, 245, 220, 0.72);
+  background-color: rgba(245, 245, 220, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-#countdown {
+.countdown {
     display: flex;             /* Met les éléments sur une ligne */
     justify-content: center;   /* Centre le tout horizontalement */
     gap: 20px;                 /* Espace entre les boîtes */
@@ -171,40 +167,81 @@ header.scrolled{
     opacity: 0.8;
 }
 
-.lienmagnum{
-    width: 200px;
-    margin: 10px auto;
-    padding: 10px;
-    border: #9b503d 2px solid;
-    border-radius: 8px;
-    text-align: center;
-    color:#9b503d;
-    text-decoration: none;
+
+/* Espacement entre les sections (remplace les <br> empilés) */
+main > section {
+    margin-bottom: 4em;
 }
 
-.lienmagnum.bloque {
-    opacity: 0.5;          /* On le rend presque transparent (fantôme) */
-    pointer-events: none;  /* ⛔️ INTERDIT DE CLIQUER */
+ul li {
+    margin-bottom: 0.8em;
 }
 
-#lientexte{
-    text-decoration: none;
-    font-size: 0.8em;
+/* Programme jour par jour : 4 colonnes, qui se replient sur petit écran */
+.semaine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
 }
 
-.aikido{
-    border : 4px solid rgb(169, 62, 0);
+.jour {
+    border: 4px solid rgb(169, 62, 0);
     border-radius: 10px;
     box-shadow: 8px 8px 2px rgb(159, 71, 0);
-    margin: 0 auto;
-    padding: 2%;
-    width: 40%;
+    background-color: #fffbea;
+    padding: 0 16px 16px;
+}
+
+.jour h3 {
+    margin: 0 -16px 12px;
+    padding: 10px;
+    background-color: rgb(255, 190, 90);
+    border-radius: 6px 6px 0 0;
+}
+
+.jour ul {
+    font-size: 1.1em;
+    padding-left: 1.2em;
+}
+
+/* Boutons d'inscription */
+.inscription {
+    display: block;
+    width: fit-content;
+    margin: 10px auto;
+    padding: 10px 20px;
+    border: #9b503d 2px solid;
+    border-radius: 8px;
+    font-size: 1.2em;
     text-decoration: none;
 }
 
-.aikido:hover {
-    box-shadow: 12px 12px 3px rgb(128, 128, 128);
-    transform: scale(1.005);
+.inscription:hover {
+    background-color: rgba(155, 80, 61, 0.1);
+}
 
+/* Inscription pas encore ouverte : grisée et non cliquable */
+.inscription.bientot {
+    opacity: 0.5;
+    pointer-events: none;
+}
 
+.jour-titre {
+    margin-top: 1.5em;
+    color: rgb(149, 42, 0);
+}
+
+.compte-titre {
+    margin-top: 1.5em;
+}
+
+@media screen and (max-width: 600px) {
+    .countdown {
+        gap: 8px;
+    }
+
+    .time-box {
+        min-width: 0;
+        padding: 10px;
+    }
 }
