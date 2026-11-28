@@ -10,6 +10,9 @@
     --orange: #cc603e;
     --moutarde: #d8a154;
     --largeur: 900px;
+    --arrondi: 10px;
+    --ombre: 8px 8px 2px;          /* ombre décalée, comme les anciens encadrés */
+    --ombre-survol: 12px 12px 3px;
 }
 
 * {
@@ -29,6 +32,21 @@ body {
     line-height: 1.55;
 }
 
+/* Chaise de l'affiche en fond, fixe pendant le scroll.
+   Visible sur les bandes crème, cachée par les bandes bordeaux. */
+body::before {
+    content: "";
+    position: fixed;
+    right: 3vw;
+    bottom: 3vh;
+    width: min(45vw, 420px);
+    height: 60vh;
+    background: url("chaise.png") no-repeat right bottom / contain;
+    opacity: 0.13;
+    z-index: -1;
+    pointer-events: none;
+}
+
 /* Titres : police condensée en capitales, comme sur l'affiche */
 h1,
 h2,
@@ -37,9 +55,9 @@ h3,
 .dates,
 .inscription,
 .time-box span:first-child {
-    font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+    font-family: "Boogaloo", "Arial Narrow", sans-serif;
     font-weight: 400;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
 }
 
@@ -96,7 +114,7 @@ header.scrolled {
 
 h1 {
     margin: 0;
-    font-size: 5.5em;
+    font-size: 4.6em;
     line-height: 1;
     color: var(--bordeaux);
     white-space: nowrap;
@@ -170,6 +188,8 @@ main > section:nth-of-type(2n+3) a:not(.inscription) {
     padding: 12px 10px;
     background-color: var(--bordeaux);
     color: var(--creme);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre) var(--orange);
 }
 
 .time-box span:first-child {
@@ -188,6 +208,7 @@ main > section:nth-of-type(2n+3) a:not(.inscription) {
 main > section:nth-of-type(2n+3) .time-box {
     background-color: var(--creme);
     color: var(--bordeaux);
+    box-shadow: var(--ombre) var(--moutarde);
 }
 
 main > section:nth-of-type(2n+3) .time-box span:first-child {
@@ -205,6 +226,15 @@ main > section:nth-of-type(2n+3) .time-box span:first-child {
     background-color: var(--bordeaux);
     color: var(--creme);
     padding: 20px 18px;
+    border: 4px solid var(--bordeaux);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre) var(--orange);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.jour:hover {
+    box-shadow: var(--ombre-survol) var(--moutarde);
+    transform: scale(1.01);
 }
 
 .jour h3 {
@@ -231,15 +261,27 @@ main > section:nth-of-type(2n+3) .time-box span:first-child {
 .dd {
     background-color: var(--creme-clair);
     color: var(--bordeaux);
-    border-left: 8px solid var(--orange);
-    margin: 16px 0;
+    border: 4px solid var(--orange);
+    border-radius: var(--arrondi);
+    box-shadow: var(--ombre) var(--bordeaux);
+    margin: 20px 10px 24px 0;
     padding: 20px 24px;
     text-align: center;
-    transition: transform 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .dd:hover {
-    transform: translateY(-3px);
+    box-shadow: var(--ombre-survol) var(--bordeaux);
+    transform: scale(1.005);
+}
+
+/* Dans une bande bordeaux : ombre moutarde pour qu'elle se voie */
+main > section:nth-of-type(2n+3) .dd {
+    box-shadow: var(--ombre) var(--moutarde);
+}
+
+main > section:nth-of-type(2n+3) .dd:hover {
+    box-shadow: var(--ombre-survol) var(--moutarde);
 }
 
 .dd p:last-of-type {
@@ -263,7 +305,14 @@ main > section:nth-of-type(2n+3) .time-box span:first-child {
     color: var(--creme);
     font-size: 1.5em;
     text-decoration: none;
-    transition: background-color 0.2s;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--bordeaux);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.inscription:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--bordeaux);
 }
 
 .inscription:hover {
@@ -274,6 +323,7 @@ main > section:nth-of-type(2n+3) .time-box span:first-child {
 main > section:nth-of-type(2n+3) > .inscription {
     background-color: var(--moutarde);
     color: var(--bordeaux);
+    box-shadow: 4px 4px 0 var(--orange);
 }
 
 main > section:nth-of-type(2n+3) > .inscription:hover {
@@ -330,7 +380,7 @@ footer {
     h1 {
         white-space: normal;
         text-align: center;
-        font-size: 3.4em;
+        font-size: 3em;
     }
 }
 
