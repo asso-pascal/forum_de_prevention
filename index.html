@@ -9,7 +9,7 @@
         <link rel="stylesheet" href="style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
         <script src="script.js" defer></script>
     </head>
     <body>
@@ -23,15 +23,14 @@
         </header>
 
         <main>
-            <section>
-                <h2 class="sous_titre">Du Lundi 30 Novembre au Jeudi 3 Décembre 2026</h2>
-                <p>L’Association Pascal a le plaisir de vous inviter à
-                    son Forum de Prévention, qui se tiendra sur le campus
-                    du 30 Novembre au 3 Décembre.</p>
+            <section class="hero">
+                <p class="invite">L’asso Pascal vous invite à son&nbsp;:</p>
+                <p class="theme">Santé mentale</p>
+                <p class="dates">Du 30 Novembre au 3 Décembre</p>
 
                 <!-- Compte à rebours : date cible dans data-cible (AAAA-MM-JJTHH:MM, heure locale) -->
                 <div class="compte" data-cible="2026-11-30T10:00" data-fin="C'est parti, le forum a commencé !">
-                <p class="compte-titre">Le forum commence dans :</p>
+                <p class="compte-titre">Le forum commence dans&nbsp;:</p>
                 <div class="countdown">
                     <div class="time-box"><span class="jours">00</span><span class="label">Jours</span></div>
                     <div class="time-box"><span class="heures">00</span><span class="label">Heures</span></div>
@@ -218,5 +217,16 @@
                 <p>Pour suivre le programme de la semaine, suis nous sur <a href="https://www.instagram.com/asso_pascal/" target="_blank" rel="noopener">Instagram</a>!</p>
             </section>
         </main>
+
+        <footer>
+            <h2>Nos partenaires</h2>
+            <div class="partenaires">
+                <img src="partenaires/magnum.png" alt="Magnum">
+                <img src="partenaires/adr.png" alt="ADR">
+                <img src="partenaires/cvec.png" alt="CVEC – Contribution Vie Étudiante et de Campus">
+                <img src="partenaires/facs.png" alt="FACS">
+            </div>
+            <p class="credits">Forum de Prévention 2026 · Association Pascal</p>
+        </footer>
     </body>
 </html>
