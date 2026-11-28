@@ -257,6 +257,21 @@ main > section:nth-of-type(2n+3) .time-box span:first-child {
     font-weight: 700;
 }
 
+/* Liens du planning vers les descriptions */
+a.liste {
+    text-decoration: none;
+    border-bottom: 2px dotted currentColor;
+}
+
+a.liste:hover {
+    color: var(--moutarde);
+}
+
+/* Les ancres ne passent pas sous le header collant */
+[id] {
+    scroll-margin-top: 160px;
+}
+
 /* --- Cartes (déjeuners, jeudi...) --- */
 .dd {
     background-color: var(--creme-clair);
@@ -377,6 +392,10 @@ footer {
         width: 44px;
     }
 
+    [id] {
+        scroll-margin-top: 215px;
+    }
+
     h1 {
         white-space: normal;
         text-align: center;
@@ -418,5 +437,14 @@ footer {
     .partenaires img {
         height: 64px;
         max-width: 130px;
+    }
+
+    /* Chaise plus grande sur téléphone */
+    body::before {
+        right: -6vw;
+        bottom: 2vh;
+        width: 85vw;
+        height: 55vh;
+        opacity: 0.2;
     }
 }
