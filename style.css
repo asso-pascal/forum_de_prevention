@@ -124,6 +124,7 @@ h1 {
 .titre-court {
     display: none;
     text-decoration: none;
+    text-transform: none;      /* garder « FdP » tel quel */
 }
 
 /* --- Sections : bandes pleine largeur, contenu centré --- */
@@ -355,6 +356,10 @@ main > section:nth-of-type(2n+3) > .inscription:hover {
 .inscription.bientot {
     opacity: 0.45;
     pointer-events: none;
+}
+
+.insta {
+    margin-top: 1.5em;
 }
 
 /* --- Partenaires --- */
