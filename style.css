@@ -120,6 +120,12 @@ h1 {
     white-space: nowrap;
 }
 
+/* Titre court « FDP » réservé au téléphone */
+.titre-court {
+    display: none;
+    text-decoration: none;
+}
+
 /* --- Sections : bandes pleine largeur, contenu centré --- */
 main > section {
     padding: 3em max(20px, calc((100% - var(--largeur)) / 2));
@@ -404,6 +410,29 @@ footer {
 }
 
 @media screen and (max-width: 600px) {
+    /* Bandeau compact : logo et « FDP » sur une seule ligne */
+    .container {
+        flex-direction: row;
+        gap: 12px;
+        padding: 6px 16px;
+    }
+
+    .titre-long {
+        display: none;
+    }
+
+    .titre-court {
+        display: inline;
+    }
+
+    h1 {
+        font-size: 2.6em;
+    }
+
+    [id] {
+        scroll-margin-top: 90px;
+    }
+
     body {
         font-size: 16px;
     }
